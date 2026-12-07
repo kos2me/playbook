@@ -1,0 +1,18 @@
+---
+- name: Настройка веб-сервера
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Установить Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Запустить Nginx и включить автозапуск
+      ansible.builtin.service:
+        name: nginx
+        enabled: true
+        state: started

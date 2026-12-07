@@ -1,0 +1,10 @@
+---
+- name: Удаление Git с сервера
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Удалить пакет Git
+      ansible.builtin.apt:
+        name: git
+        state: absent
